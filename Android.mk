@@ -20,6 +20,8 @@
 # to only building on ARM if they include assembly. Individual makefiles
 # are responsible for having their own logic, for fine-grained control.
 
+ifeq ($(TARGET_DEVICE),tuna)
+
 LOCAL_PATH := $(call my-dir)
 
 include $(CLEAR_VARS)
@@ -44,3 +46,4 @@ $(LOCAL_BUILT_MODULE):
 	$(hide) touch $@
 
 include $(call all-makefiles-under,$(LOCAL_PATH))
+endif
